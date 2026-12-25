@@ -1211,3 +1211,124 @@ button {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* ==========================================
+   PREMIUM RADAR UI — visual and UX refinement
+========================================== */
+:root {
+  --bg: #0b1115;
+  --surface: #121c22;
+  --surface-soft: #19262d;
+  --text: #edf4f1;
+  --muted: #91a29d;
+  --border: rgba(181, 208, 197, .13);
+  --green: #79e0b0;
+  --green-soft: rgba(91, 207, 151, .12);
+  --amber: #e8bd72;
+  --amber-soft: rgba(232, 189, 114, .13);
+  --red: #ff8e83;
+  --red-soft: rgba(255, 142, 131, .13);
+  --blue: #8bbbd2;
+  --blue-soft: rgba(139, 187, 210, .13);
+  --shadow: 0 18px 55px rgba(0, 0, 0, .22);
+  --radius: 20px;
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(49, 119, 91, .18), transparent 36rem),
+    radial-gradient(ellipse at 90% 22%, rgba(52, 102, 119, .13), transparent 34rem),
+    var(--bg);
+  color: var(--text);
+}
+.app-shell { max-width: 1160px; }
+.topbar { border-color: var(--border); }
+.brand-icon { background: rgba(121, 224, 176, .12); color: var(--green); border: 1px solid rgba(121,224,176,.17); }
+.brand-name { color: var(--text); }
+.brand-dot, .footer-brand span { color: var(--green); }
+.brand-subtitle, .hero-description, .section-heading p, .results-heading p,
+.report-title p, .input-bottom > span, .verification-disclaimer,
+.footer p { color: var(--muted); }
+.privacy-pill { background: var(--green-soft); color: var(--green); }
+.hero { padding-top: 86px; }
+.hero h1 { color: #f1f7f4; }
+.hero h1 span { color: var(--green); }
+.workspace, .score-card, .module-card, .indicators-card,
+.verify-card, .copy-report-button {
+  background: linear-gradient(145deg, rgba(23, 36, 42, .98), rgba(16, 27, 33, .98));
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+.workspace { border-radius: 24px; }
+.input-card { border-color: var(--border); background: #0e171c; }
+.input-top, .input-bottom, .samples { background: #101b20; border-color: var(--border); }
+.input-top label, .input-top span, .samples-heading { color: #9bad a6; }
+#messageInput { background: #0d171c; color: var(--text); caret-color: var(--green); }
+#messageInput::placeholder { color: #63736e; }
+#messageInput:focus { box-shadow: inset 0 0 0 1px rgba(121,224,176,.35); }
+.text-button { color: #a9b9b3; padding: 8px 10px; border-radius: 8px; }
+.text-button:hover { background: var(--red-soft); color: var(--red); }
+.sample-btn { background: #17252b; border-color: var(--border); color: #c4d2cc; }
+.sample-btn:hover, .sample-btn:focus-visible { background: var(--green-soft); border-color: rgba(121,224,176,.45); color: var(--green); }
+#analysisMode { background: #101b20; border-color: var(--border); color: var(--text); }
+#analysisMode option { background: #101b20; color: var(--text); }
+.analyze-button {
+  background: linear-gradient(105deg, #48b985, #7be0b2);
+  color: #092017; border-radius: 12px; padding: 18px;
+  box-shadow: 0 10px 28px rgba(63, 190, 130, .16);
+}
+.analyze-button:hover { background: linear-gradient(105deg, #5dce99, #9aebc5); box-shadow: 0 13px 32px rgba(63,190,130,.24); }
+.analyze-button:focus-visible, button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--green); outline-offset: 3px;
+}
+.privacy-note { color: var(--muted); }
+.step-label, .eyebrow { color: var(--green); }
+.eyebrow-line { background: var(--green); }
+.local-tag { background: var(--green-soft); color: var(--green); }
+.section-heading h2, .results-heading h2, .mode-section h3,
+.report-title h3 { color: var(--text); }
+.copy-report-button { color: var(--text); }
+.copy-report-button:hover, .small-copy-button:hover { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+.score-label, .score-bar-labels, .meta-item span, .ring-inner small { color: var(--muted); }
+.score-number, .ring-inner span { color: var(--text); }
+.ring-inner { background: #142127; }
+.score-bar { background: #26363b; }
+.score-meta { border-color: var(--border); }
+.meta-item strong { color: #dce9e3; }
+.count-pill { background: #1d2b30; color: #b0c0b9; }
+.module-title { color: var(--text); }
+.module-description, .indicator-name { color: #a7b7b0; }
+.match-chip { background: #223137; color: #d1ddd7; border: 1px solid rgba(181,208,197,.08); }
+.no-patterns { background: var(--green-soft); color: #a7e8c5; border: 1px solid rgba(121,224,176,.18); }
+.indicators-card { background: #121e23; }
+.indicator { border-color: var(--border); }
+.indicator:nth-child(odd) { border-color: var(--border); }
+.reply-card { background: linear-gradient(130deg, rgba(76,155,117,.16), rgba(36,78,72,.15)); border: 1px solid rgba(121,224,176,.16); }
+.reply-icon, .small-copy-button { background: #172a2b; color: var(--green); border-color: var(--border); }
+.reply-content p { color: #d0ddd6; }
+.verify-card { color: var(--text); }
+.verify-card:hover { border-color: rgba(121,224,176,.55); background: #17282b; }
+.verify-card small { color: var(--muted); }
+.final-note { background: rgba(232,189,114,.08); border-color: rgba(232,189,114,.2); }
+.final-note strong { color: #f0d29b; }
+.final-note p { color: #b5b7a9; }
+.reset-button { border-color: var(--border); color: #a7b7b0; }
+.reset-button:hover { color: var(--green); border-color: var(--green); background: var(--green-soft); }
+.footer-brand { color: var(--text); }
+.footer-privacy { color: var(--green) !important; }
+.copyright { color: #687a73; }
+.toast { background: #e8f6ef; color: #10251b; box-shadow: 0 12px 35px rgba(0,0,0,.3); }
+.results-section { scroll-margin-top: 24px; }
+.sample-btn, .text-button, .analyze-button, .copy-report-button,
+.small-copy-button, .reset-button, .verify-card { transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+@media (max-width: 520px) {
+  .hero { padding-top: 56px; }
+  .hero h1 { font-size: clamp(38px, 11vw, 48px); }
+  .workspace { padding: 17px; }
+  .privacy-pill { font-size: 7px; }
+  .score-card { background: #121c22; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sample-btn, .text-button, .analyze-button, .copy-report-button,
+  .small-copy-button, .reset-button, .verify-card { transition: none; }
+}
