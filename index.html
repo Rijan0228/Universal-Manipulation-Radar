@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="A privacy-first multilingual text analysis tool for identifying manipulation signals, suspicious communication and sensational framing.">
+  <title>Universal Manipulation Radar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Universal Manipulation Radar home">
+        <div class="brand-icon">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="20" cy="20" r="4" fill="currentColor"/>
+            <path d="M20 2V11M20 29V38M2 20H11M29 20H38" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">UMR<span class="brand-dot">.</span></span>
+          <span class="brand-subtitle">UNIVERSAL MANIPULATION RADAR</span>
+        </div>
+      </a>
+
+      <div class="privacy-pill">
+        <span class="privacy-dot"></span>
+        LOCAL & PRIVATE
+      </div>
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          THINK CLEARLY. READ BETWEEN THE LINES.
+        </div>
+
+        <h1>Understand what's<br>behind <span>the words.</span></h1>
+
+        <p class="hero-description">
+          Examine messages, advertisements and news for emotional
+          pressure, suspicious language and persuasive patterns.
+        </p>
+      </section>
+
+      <section class="workspace">
+
+        <div class="section-heading">
+          <div>
+            <span class="step-label">01 / INPUT</span>
+            <h2>Text laboratory</h2>
+            <p>Paste anything you'd like to examine.</p>
+          </div>
+          <span class="local-tag">BROWSER-BASED</span>
+        </div>
+
+        <div class="input-card">
+
+          <div class="input-top">
+            <label for="messageInput">YOUR TEXT</label>
+            <span id="charCount">0 / 10000</span>
+          </div>
+
+          <textarea
+            id="messageInput"
+            maxlength="10000"
+            placeholder="Paste a message, advertisement, social media post or news article here..."
+            spellcheck="true"
+          ></textarea>
+
+          <div class="input-bottom">
+            <span id="inputHint">Your text stays on this device.</span>
+            <button class="text-button" id="clearButton" type="button">
+              <span>↺</span> Clear / Let It Go
+            </button>
+          </div>
+
+          <div class="samples">
+            <div class="samples-heading">TRY A SAMPLE</div>
+            <div class="sample-buttons">
+              <button class="sample-btn" data-sample="nepali" type="button">
+                <span class="sample-dot green"></span>
+                Heartfelt Nepali Note
+              </button>
+              <button class="sample-btn" data-sample="toxic" type="button">
+                <span class="sample-dot red"></span>
+                Toxic Guilt-Trip DM
+              </button>
+              <button class="sample-btn" data-sample="scam" type="button">
+                <span class="sample-dot amber"></span>
+                Urgent Scam / Dark Pattern
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mode-section">
+          <div>
+            <span class="step-label">02 / CONFIGURATION</span>
+            <h3>Analysis mode</h3>
+          </div>
+
+          <select id="analysisMode" aria-label="Select analysis mode">
+            <option value="auto">Auto detection</option>
+            <option value="relationship">Chat / Relationship</option>
+            <option value="ads">Ads / Dark Patterns</option>
+            <option value="scam">Scams / Social Engineering</option>
+            <option value="parasocial">AI / Parasocial</option>
+            <option value="news">News / Framing</option>
+          </select>
+        </div>
+
+        <button class="analyze-button" id="analyzeButton" type="button">
+          <span class="analyze-icon">◎</span>
+          Analyze text
+          <span class="button-arrow">→</span>
+        </button>
+
+        <div class="privacy-note">
+          <span>◇</span>
+          Nothing is uploaded. Analysis runs entirely in your browser.
+        </div>
+
+      </section>
+
+      <!-- RESULTS -->
+      <section class="results-section hidden" id="resultsSection">
+
+        <div class="results-heading">
+          <div>
+            <span class="step-label">03 / ANALYSIS</span>
+            <h2>Your radar report</h2>
+            <p>Textual patterns found in the submitted content.</p>
+          </div>
+          <button class="copy-report-button" id="copyReportButton" type="button">
+            <span>▣</span> Copy report
+          </button>
+        </div>
+
+        <!-- SCORE -->
+        <div class="score-card">
+          <div class="score-main">
+            <div class="score-label">OVERALL MANIPULATION SIGNAL SCORE</div>
+
+            <div class="score-number">
+              <span id="scoreValue">0</span>
+              <span class="score-total">/100</span>
+            </div>
+
+            <div class="risk-status" id="riskStatus">Waiting for analysis</div>
+
+            <div class="score-description" id="scoreDescription">
+              Your results will appear here.
+            </div>
+          </div>
+
+          <div class="score-visual">
+            <div class="score-ring" id="scoreRing">
+              <div class="ring-inner">
+                <span id="ringValue">0</span>
+                <small>RISK INDEX</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="score-bar-wrap">
+            <div class="score-bar-labels">
+              <span>LOW SIGNAL</span>
+              <span>MODERATE</span>
+              <span>HIGH SIGNAL</span>
+            </div>
+            <div class="score-bar">
+              <div class="score-fill" id="scoreFill"></div>
+            </div>
+          </div>
+
+          <div class="score-meta">
+            <div class="meta-item">
+              <span>LANGUAGE / SCRIPT</span>
+              <strong id="languageResult">Unknown</strong>
+            </div>
+            <div class="meta-item">
+              <span>CONTENT CATEGORY</span>
+              <strong id="categoryResult">General text</strong>
+            </div>
+            <div class="meta-item">
+              <span>PATTERNS FOUND</span>
+              <strong id="patternCount">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULES -->
+        <div class="report-section">
+          <div class="report-title">
+            <div>
+              <span class="step-label">04 / PATTERN ANALYSIS</span>
+              <h3>What we noticed</h3>
+            </div>
+            <span class="count-pill" id="moduleCount">0 patterns</span>
+          </div>
+
+          <div id="moduleResults" class="module-grid"></div>
+        </div>
+
+        <!-- UNIVERSAL SIGNALS -->
+        <div class="report-section">
+          <div class="report-title">
+            <div>
+              <span class="step-label">05 / TEXTUAL SIGNALS</span>
+              <h3>Language indicators</h3>
+            </div>
+          </div>
+          <div class="indicators-card" id="indicatorResults"></div>
+        </div>
+
+        <!-- REPLY -->
+        <div class="report-section" id="replySection">
+          <div class="report-title">
+            <div>
+              <span class="step-label">06 / RESPONSE SUPPORT</span>
+              <h3>A calmer way to respond</h3>
+            </div>
+          </div>
+
+          <div class="reply-card">
+            <div class="reply-icon">↗</div>
+            <div class="reply-content">
+              <span class="reply-label">SUGGESTED BOUNDARY RESPONSE</span>
+              <p id="replyText"></p>
+              <button class="small-copy-button" id="copyReplyButton" type="button">
+                Copy response ↗
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FACT CHECK -->
+        <div class="report-section" id="verificationSection">
+          <div class="report-title">
+            <div>
+              <span class="step-label">07 / INDEPENDENT CHECK</span>
+              <h3>Verify the information</h3>
+              <p>Search for independent sources and supporting evidence.</p>
+            </div>
+          </div>
+
+          <div class="verification-grid">
+            <a href="#" id="newsLink" target="_blank" rel="noopener noreferrer" class="verify-card">
+              <span class="verify-icon">↗</span>
+              <strong>Google News</strong>
+              <small>Find independent reporting</small>
+            </a>
+
+            <a href="#" id="factLink" target="_blank" rel="noopener noreferrer" class="verify-card">
+              <span class="verify-icon">⌕</span>
+              <strong>Fact-check search</strong>
+              <small>Look for verified claims</small>
+            </a>
+
+            <a href="#" id="webLink" target="_blank" rel="noopener noreferrer" class="verify-card">
+              <span class="verify-icon">◎</span>
+              <strong>Web search</strong>
+              <small>Investigate the original text</small>
+            </a>
+          </div>
+
+          <p class="verification-disclaimer">
+            Search links are starting points. They do not verify claims automatically.
+          </p>
+        </div>
+
+        <!-- FINAL -->
+        <div class="final-note">
+          <span class="final-icon">ⓘ</span>
+          <div>
+            <strong>Remember: context matters.</strong>
+            <p id="finalAssessment">
+              Detected patterns are signals, not proof of intent.
+            </p>
+          </div>
+        </div>
+
+        <button class="reset-button" id="resetButton" type="button">
+          ↺ Start a new analysis
+        </button>
+
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">UMR<span>.</span></div>
+      <p>
+        Universal Manipulation Radar is an educational heuristic text
+        analysis tool. It cannot prove intent, determine whether a person
+        is abusive, verify news claims, or diagnose anyone.
+      </p>
+      <p class="footer-privacy">
+        No text is sent to a server. All analysis takes place locally in your browser.
+      </p>
+      <span class="copyright">THINK INDEPENDENTLY · READ CRITICALLY</span>
+    </footer>
+
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
