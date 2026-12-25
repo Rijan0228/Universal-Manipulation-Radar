@@ -494,8 +494,11 @@ function calculateScore(foundPatterns, signals, guard) {
   let rawScore = 0;
 
   foundPatterns.forEach(pattern => {
-    const multiplier = Math.min(pattern.matches.length, 2);
-    rawScore += pattern.weight * multiplier;
+    // Score each distinct matched phrase instead of stopping at two.
+    // The first match carries the category weight; additional distinct
+    // indicators add evidence with a smaller, consistent increment.
+    const additionalMatches = Math.max(0, pattern.matches.length - 1);
+    rawScore += pattern.weight + additionalMatches * 7.5;
   });
 
   signals.forEach(signal => {
